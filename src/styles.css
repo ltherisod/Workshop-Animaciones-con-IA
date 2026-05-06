@@ -1,0 +1,483 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #f8fafc;
+  background: #080b16;
+  --bg: #080b16;
+  --panel: rgba(255, 255, 255, 0.08);
+  --panel-strong: rgba(255, 255, 255, 0.14);
+  --border: rgba(255, 255, 255, 0.16);
+  --text-soft: #b8c3d9;
+  --primary: #9d6cff;
+  --primary-strong: #c4a6ff;
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(157, 108, 255, 0.28), transparent 32rem),
+    radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.16), transparent 28rem),
+    var(--bg);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 64px;
+}
+
+.navbar {
+  position: sticky;
+  top: 16px;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(8, 11, 22, 0.8);
+  backdrop-filter: blur(18px);
+}
+
+.brand,
+.navLinks,
+.eyebrow,
+.heroActions,
+.cardFooter,
+.filters,
+.promptItem,
+.brandIcon,
+.projectIcon,
+.modalIcon {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 10px;
+  font-weight: 800;
+}
+
+.brandIcon,
+.projectIcon,
+.modalIcon {
+  justify-content: center;
+}
+
+.brandIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9d6cff, #22d3ee);
+}
+
+.navLinks {
+  gap: 8px;
+}
+
+.navLinks a {
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--text-soft);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+  padding: 88px 0 48px;
+}
+
+.heroContent h1 {
+  max-width: 760px;
+  margin: 18px 0;
+  font-size: clamp(2.4rem, 6vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.08em;
+}
+
+.heroContent p,
+.sectionHeader p,
+.projectCard p,
+.modal p {
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+.heroContent p {
+  max-width: 680px;
+  font-size: 1.06rem;
+}
+
+.eyebrow,
+.sectionLabel,
+.badge {
+  color: var(--primary-strong);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  gap: 8px;
+}
+
+.heroActions {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.primaryButton,
+.secondaryButton,
+.filter,
+.closeButton,
+.cardFooter button {
+  cursor: pointer;
+  border: 0;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.primaryButton {
+  color: #0b1020;
+  background: #f8fafc;
+}
+
+.secondaryButton {
+  color: #f8fafc;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.heroPreview {
+  min-height: 430px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+}
+
+.previewTopbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.previewTopbar span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.previewCard,
+.previewGrid div,
+.statCard,
+.projectCard,
+.promptItem,
+.modal {
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.previewCard.large {
+  height: 210px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(157,108,255,0.45), rgba(34,211,238,0.2));
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.previewGrid div {
+  height: 92px;
+  border-radius: 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 76px;
+}
+
+.statCard {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+}
+
+.statCard strong {
+  display: block;
+  font-size: 2.2rem;
+}
+
+.statCard span {
+  color: var(--text-soft);
+}
+
+.section {
+  margin-top: 84px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.sectionHeader h2 {
+  max-width: 620px;
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.sectionHeader p {
+  max-width: 430px;
+  margin: 0;
+}
+
+.filters {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.filter {
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: #f8fafc;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.filter.active {
+  color: #0b1020;
+  background: #f8fafc;
+}
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.projectCard {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 20px;
+  border-radius: var(--radius-xl);
+}
+
+.projectIcon,
+.modalIcon {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--panel-strong);
+}
+
+.projectCard h3 {
+  margin: 14px 0 10px;
+  font-size: 1.3rem;
+}
+
+.cardFooter {
+  justify-content: space-between;
+  color: var(--text-soft);
+}
+
+.cardFooter button,
+.closeButton {
+  display: grid;
+  place-items: center;
+  color: #f8fafc;
+  background: var(--panel-strong);
+  border-radius: 50%;
+}
+
+.cardFooter button {
+  width: 42px;
+  height: 42px;
+}
+
+.promptList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.promptItem {
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+}
+
+.promptItem p {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(8px);
+}
+
+.modal {
+  position: relative;
+  width: min(560px, 100%);
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: #11182c;
+}
+
+.closeButton {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+}
+
+.modal h2 {
+  margin: 16px 0 10px;
+  font-size: 2rem;
+}
+
+.modalList {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.modalList span {
+  font-weight: 800;
+}
+
+.modalList li {
+  margin-top: 8px;
+  color: var(--text-soft);
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .sectionHeader {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    display: block;
+  }
+
+  .heroPreview {
+    margin-top: 32px;
+  }
+
+  .sectionHeader {
+    display: block;
+  }
+
+  .projectGrid,
+  .promptList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    width: min(100% - 20px, 1180px);
+    padding-top: 12px;
+  }
+
+  .navbar,
+  .stats,
+  .projectGrid,
+  .promptList {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    position: static;
+    align-items: flex-start;
+    border-radius: 24px;
+  }
+
+  .navLinks {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero {
+    padding-top: 56px;
+  }
+
+  .stats {
+    display: grid;
+  }
+}
+
+/*
+  ZONA DEL WORKSHOP:
+  La app funciona sin animaciones avanzadas.
+  Durante la clase, pedirle a Gemini Code Assist mejoras sobre estas zonas:
+  1. Animaciones de entrada para .heroContent, .heroPreview, .statCard y .projectCard.
+  2. Hover suave para .projectCard, .primaryButton, .secondaryButton y .filter.
+  3. Animación de aparición para .modalOverlay y .modal.
+  4. Soporte de accesibilidad con @media (prefers-reduced-motion: reduce).
+*/
