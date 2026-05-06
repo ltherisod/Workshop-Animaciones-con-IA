@@ -14,6 +14,37 @@
   --radius-lg: 20px;
 }
 
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -161,6 +192,7 @@ main {
 .cardFooter button {
   cursor: pointer;
   border: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .primaryButton,
@@ -177,12 +209,35 @@ main {
 .primaryButton {
   color: #0b1020;
   background: #f8fafc;
+  box-shadow: 0 4px 12px rgba(248, 250, 252, 0.2);
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(248, 250, 252, 0.35);
+}
+
+.primaryButton:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 8px rgba(248, 250, 252, 0.15);
 }
 
 .secondaryButton {
   color: #f8fafc;
   border: 1px solid var(--border);
   background: var(--panel);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.secondaryButton:hover {
+  background: var(--panel-strong);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(157, 108, 255, 0.2);
+}
+
+.secondaryButton:active {
+  transform: translateY(0);
 }
 
 .heroPreview {
@@ -192,6 +247,28 @@ main {
   border-radius: var(--radius-xl);
   background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.heroContent,
+.sectionHeader,
+.projectCard,
+.statCard {
+  opacity: 0;
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.heroContent {
+  animation-delay: 0.05s;
+}
+
+.sectionHeader {
+  animation-delay: 0.1s;
+}
+
+.statCard,
+.projectCard {
+  animation-delay: 0.15s;
 }
 
 .previewTopbar {
@@ -295,9 +372,21 @@ main {
   border: 1px solid var(--border);
 }
 
+.filter:hover {
+  background: var(--panel-strong);
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
 .filter.active {
   color: #0b1020;
   background: #f8fafc;
+  border-color: #f8fafc;
+}
+
+.filter.active:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(248, 250, 252, 0.25);
 }
 
 .projectGrid {
@@ -314,6 +403,14 @@ main {
   gap: 22px;
   padding: 20px;
   border-radius: var(--radius-xl);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.projectCard:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary);
+  box-shadow: 0 16px 40px rgba(157, 108, 255, 0.25);
 }
 
 .projectIcon,
@@ -341,6 +438,19 @@ main {
   color: #f8fafc;
   background: var(--panel-strong);
   border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cardFooter button:hover,
+.closeButton:hover {
+  background: var(--primary);
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 6px 16px rgba(157, 108, 255, 0.4);
+}
+
+.cardFooter button:active,
+.closeButton:active {
+  transform: scale(0.95);
 }
 
 .cardFooter button {
@@ -376,6 +486,8 @@ main {
   padding: 20px;
   background: rgba(0, 0, 0, 0.62);
   backdrop-filter: blur(8px);
+  opacity: 0;
+  animation: fadeInOverlay 0.25s ease-out forwards;
 }
 
 .modal {
@@ -384,6 +496,9 @@ main {
   padding: 28px;
   border-radius: var(--radius-xl);
   background: #11182c;
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  animation: popFadeIn 0.35s ease-out 0.08s forwards;
 }
 
 .closeButton {
@@ -469,6 +584,34 @@ main {
 
   .stats {
     display: grid;
+  }
+}
+
+/* Respetar preferencias de reducción de movimiento (accesibilidad) */
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .secondaryButton,
+  .filter,
+  .closeButton,
+  .cardFooter button,
+  .projectCard,
+  .heroContent,
+  .heroPreview,
+  .sectionHeader,
+  .statCard,
+  .modalOverlay,
+  .modal {
+    transition: none;
+    animation: none;
+  }
+
+  .primaryButton:hover,
+  .secondaryButton:hover,
+  .filter:hover,
+  .cardFooter button:hover,
+  .closeButton:hover,
+  .projectCard:hover {
+    transform: none;
   }
 }
 
